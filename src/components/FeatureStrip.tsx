@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { Gem, Handshake, Headset, ShieldCheck } from 'lucide-react';
 
 interface FeatureItem {
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  icon: React.ComponentType<any>;
   title: string;
   subtitle?: string;
 }
