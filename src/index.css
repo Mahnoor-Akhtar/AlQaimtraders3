@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #0b2a63;
+    background-color: #f7f9fc;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle luxury keyframes for Hero Logo & Atmospheric Lighting */
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.014);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes heatShimmer {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.02) rotate(180deg);
+  }
+}
+
+@keyframes heroZoomSlow {
+  0%,
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.5%, -0.4%, 0);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat 6.2s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4.6s ease-in-out infinite;
+}
+
+.animate-heat-shimmer {
+  animation: heatShimmer 14s linear infinite;
+}
+
+.animate-hero-zoom {
+  animation: heroZoomSlow 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-logo-float,
+  .animate-glow-pulse,
+  .animate-heat-shimmer,
+  .animate-hero-zoom {
+    animation: none !important;
+  }
+}
